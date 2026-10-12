@@ -1,0 +1,44 @@
+[gd_scene format=3 uid="uid://5hi6xd3km0ol"]
+
+[ext_resource type="PackedScene" uid="uid://ccqetovllklrw" path="res://Scenes/Players/MobaPlayer.tscn" id="1_0ba56"]
+[ext_resource type="Script" uid="uid://cwffg2av25l2" path="res://Scripts/Players/characterSwitcher.gd" id="2_vsvp5"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_g4v7s"]
+size = Vector2(80, 80)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_57qmd"]
+size = Vector3(80, 0.02, 80)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_yf5fn"]
+albedo_color = Color(1, 0, 1, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_g4v7s"]
+material = SubResource("StandardMaterial3D_yf5fn")
+
+[node name="Root" type="Node3D" unique_id=1992939807]
+
+[node name="Floor" type="StaticBody3D" parent="." unique_id=871171589]
+
+[node name="Mesh" type="MeshInstance3D" parent="Floor" unique_id=2105630972]
+mesh = SubResource("PlaneMesh_g4v7s")
+
+[node name="Coll" type="CollisionShape3D" parent="Floor" unique_id=1287188362]
+shape = SubResource("BoxShape3D_57qmd")
+
+[node name="MobaPlayer" parent="." unique_id=1549845091 instance=ExtResource("1_0ba56")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.459423, 3.3236384, -0.07718718)
+
+[node name="MobaPlayer2" parent="." unique_id=1634369754 instance=ExtResource("1_0ba56")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.0468068, 3.3236384, 2.4620724)
+enabled = true
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1001854575]
+transform = Transform3D(1, 0, 0, 0, 0.012241833, 0.9999252, 0, -0.9999252, 0.012241833, 0, 19.145367, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1632638486]
+transform = Transform3D(4.6977444, 0, 0, 0, 2.6381786, 0, 0, 0, 4.6977444, -2.8624864, 0.56494045, 5.003107)
+mesh = SubResource("BoxMesh_g4v7s")
+
+[node name="CharacterSwitcher" type="Node3D" parent="." unique_id=299792582 node_paths=PackedStringArray("characterList")]
+script = ExtResource("2_vsvp5")
+characterList = [NodePath("../MobaPlayer"), NodePath("../MobaPlayer2")]
