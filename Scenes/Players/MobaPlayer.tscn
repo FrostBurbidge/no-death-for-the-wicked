@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://ccqetovllklrw"]
 
-[ext_resource type="Script" uid="uid://o5frtm8os12f" path="res://Scripts/Players/basePlayer.gd" id="1_246ke"]
+[ext_resource type="Script" uid="uid://d2p0omddmsavc" path="res://Scripts/Players/mobaPlayer.gd" id="1_246ke"]
+[ext_resource type="Script" uid="uid://c7oy40j4a6bnv" path="res://Scripts/Players/abilityButton.gd" id="2_x7jfb"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vsvp5"]
 albedo_color = Color(0, 1, 1, 1)
@@ -8,17 +9,93 @@ albedo_color = Color(0, 1, 1, 1)
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_yf5fn"]
 material = SubResource("StandardMaterial3D_vsvp5")
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_x7jfb"]
+albedo_color = Color(0.79263633, 0, 0.39135587, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_442ur"]
+material = SubResource("StandardMaterial3D_x7jfb")
+
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_g4v7s"]
 
-[node name="MobaPlayer" type="CharacterBody3D" unique_id=1549845091 node_paths=PackedStringArray("camera")]
+[node name="MobaPlayer" type="CharacterBody3D" unique_id=1549845091 node_paths=PackedStringArray("camera", "uiRoot", "buttonDict", "joystick")]
 script = ExtResource("1_246ke")
 camera = NodePath("Camera")
+uiRoot = NodePath("Camera/UI")
+buttonDict = {
+NodePath("Camera/UI/AttackButton"): "Attack",
+NodePath("Camera/UI/Ability1"): "Ability1",
+NodePath("Camera/UI/Ability2"): "Ability2",
+NodePath("Camera/UI/Ability3"): "Ability3"
+}
+joystick = NodePath("Camera/UI/Joystick")
 
 [node name="Mesh" type="MeshInstance3D" parent="." unique_id=1835106864]
 mesh = SubResource("CapsuleMesh_yf5fn")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Mesh" unique_id=518290360]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.2946893, 0, 0.21740973, 0.36533308)
+mesh = SubResource("BoxMesh_442ur")
 
 [node name="Coll" type="CollisionShape3D" parent="." unique_id=1699101865]
 shape = SubResource("CapsuleShape3D_g4v7s")
 
 [node name="Camera" type="Camera3D" parent="." unique_id=703569443]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 5.4017773, 0)
+
+[node name="UI" type="Control" parent="Camera" unique_id=1067799994]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Joystick" type="VirtualJoystick" parent="Camera/UI" unique_id=1579913243]
+layout_mode = 0
+offset_left = 1021.0
+offset_top = 564.0
+offset_right = 1061.0
+offset_bottom = 604.0
+
+[node name="AttackButton" type="Button" parent="Camera/UI" unique_id=631647018]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 525.0
+offset_right = 141.8
+offset_bottom = 630.0
+toggle_mode = true
+text = "Attack
+"
+script = ExtResource("2_x7jfb")
+Cooldown = 0.25
+
+[node name="Ability1" type="Button" parent="Camera/UI" unique_id=2074587384]
+layout_mode = 0
+offset_left = 156.0
+offset_top = 555.0
+offset_right = 236.04
+offset_bottom = 624.0
+toggle_mode = true
+text = "Ability1"
+script = ExtResource("2_x7jfb")
+Cooldown = 5.0
+
+[node name="Ability2" type="Button" parent="Camera/UI" unique_id=542761660]
+layout_mode = 0
+offset_left = 254.0
+offset_top = 555.0
+offset_right = 334.03998
+offset_bottom = 624.0
+toggle_mode = true
+text = "Ability2"
+script = ExtResource("2_x7jfb")
+Cooldown = 3.5
+
+[node name="Ability3" type="Button" parent="Camera/UI" unique_id=1562398183]
+layout_mode = 0
+offset_left = 355.0
+offset_top = 555.0
+offset_right = 435.03998
+offset_bottom = 624.0
+toggle_mode = true
+text = "Ability3"
+script = ExtResource("2_x7jfb")
+Cooldown = 2.0
