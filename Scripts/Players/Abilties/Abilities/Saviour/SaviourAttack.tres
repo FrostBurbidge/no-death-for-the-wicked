@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="Ability" format=3 uid="uid://c0vntpbrx7v4i"]
+
+[ext_resource type="Script" uid="uid://cwqlojn3i6ttu" path="res://Scripts/Players/Abilties/Components/baseComponent.gd" id="1_qao2w"]
+[ext_resource type="Script" uid="uid://djyiubwtr55k7" path="res://Scripts/Players/Abilties/baseAbility.gd" id="2_2s024"]
+[ext_resource type="Script" uid="uid://djvvqq557m4pa" path="res://Scripts/Players/Abilties/Components/damageComponent.gd" id="2_p7ckn"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_y8bww"]
+
+[sub_resource type="Resource" id="Resource_x7jfb"]
+script = ExtResource("2_p7ckn")
+damageAmount = 5.0
+damageRange = 3.0
+damageRangeAxes = Vector3(0, 0, 1)
+damageOffset = Vector3(0, 0, 1.5)
+damageShape = SubResource("BoxShape3D_y8bww")
+metadata/_custom_type_script = "uid://djvvqq557m4pa"
+
+[resource]
+script = ExtResource("2_2s024")
+name = "Knife Slash"
+abilityComponents = Array[ExtResource("1_qao2w")]([SubResource("Resource_x7jfb")])
+metadata/_custom_type_script = "uid://djyiubwtr55k7"
