@@ -4,6 +4,11 @@
 [ext_resource type="Script" uid="uid://c7oy40j4a6bnv" path="res://Scripts/Players/abilityButton.gd" id="2_x7jfb"]
 [ext_resource type="Script" uid="uid://djyiubwtr55k7" path="res://Scripts/Players/Abilties/baseAbility.gd" id="2_y8bww"]
 [ext_resource type="Resource" uid="uid://c0vntpbrx7v4i" path="res://Scripts/Players/Abilties/Abilities/Saviour/SaviourAttack.tres" id="3_bdth0"]
+[ext_resource type="Script" uid="uid://owx23tvwn0b3" path="res://Scripts/healthComponent.gd" id="4_bdth0"]
+
+[sub_resource type="Resource" id="Resource_y8bww"]
+script = ExtResource("4_bdth0")
+metadata/_custom_type_script = "uid://owx23tvwn0b3"
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vsvp5"]
 albedo_color = Color(0, 1, 1, 1)
@@ -22,6 +27,7 @@ material = SubResource("StandardMaterial3D_x7jfb")
 [node name="MobaPlayer" type="CharacterBody3D" unique_id=1549845091 node_paths=PackedStringArray("camera", "uiRoot", "buttonDict", "joystick")]
 script = ExtResource("1_246ke")
 abilities = Array[ExtResource("2_y8bww")]([ExtResource("3_bdth0")])
+health = SubResource("Resource_y8bww")
 enabled = true
 camera = NodePath("Camera")
 uiRoot = NodePath("Camera/UI")

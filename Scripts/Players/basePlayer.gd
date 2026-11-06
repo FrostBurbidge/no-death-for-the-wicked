@@ -12,13 +12,16 @@ class_name BasePlayer
 var joyVector : Vector3
 
 func _ready() -> void:
+	Setup()
 	
 	if enabled:
 		camera.make_current()
 		uiRoot.visible = true
 	else:
 		uiRoot.visible = false
-	
+
+func Setup():
+	pass
 
 func PlayerInput(button : Button, inputName : String, delta : float):
 	print(inputName)

@@ -1,12 +1,20 @@
 extends BasePlayer
+class_name MobaPlayer
 
 @export var abilities : Array[Ability]
+@export var health : HealthComponent
+
+var mesh : MeshInstance3D
+
+func Setup():
+	mesh = get_node("Mesh")
 
 func HandleMovement(moveVector : Vector3, delta : float):
-	var mesh : MeshInstance3D = get_node("Mesh")
+	if !moveVector:
+		return
 	
 	if mesh:
-		mesh.look_at(Vector3(mesh.position.x + moveVector.x, mesh.position.y, mesh.position.z + moveVector.z))
+		mesh.look_at(global_position - moveVector, Vector3.UP)
 	
 	move_and_collide(moveVector * delta * SPEED)
 
