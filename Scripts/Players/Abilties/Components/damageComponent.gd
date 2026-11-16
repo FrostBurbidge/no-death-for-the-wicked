@@ -36,4 +36,5 @@ func UseComponent(player : BasePlayer):
 func HandleDamage(hit : Array[Node3D], origin : BasePlayer):
 	for x in hit:
 		if x != origin:
-			print(x)
+			if x is BaseTrooper:
+				x.healthComponent.TakeDamage(damageAmount, origin)

@@ -8,6 +8,8 @@ var mesh : MeshInstance3D
 
 func Setup():
 	mesh = get_node("Mesh")
+	health = health.duplicate(true)
+	health.Setup(self)
 
 func HandleMovement(moveVector : Vector3, delta : float):
 	if !moveVector:

@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="Ability" format=3 uid="uid://mwkujn6fxpe6"]
+
+[ext_resource type="Script" uid="uid://cwqlojn3i6ttu" path="res://Scripts/Players/Abilties/Components/baseComponent.gd" id="1_88h6l"]
+[ext_resource type="Script" uid="uid://djyiubwtr55k7" path="res://Scripts/Players/Abilties/baseAbility.gd" id="2_pjcjv"]
+[ext_resource type="Script" uid="uid://cg4u65u0s08f3" path="res://Scripts/Players/Abilties/Components/summonComponent.gd" id="2_qqq0h"]
+[ext_resource type="PackedScene" uid="uid://cyvplw7gsiy4y" path="res://Scenes/NPCs/EnemyTrooper.tscn" id="3_qqq0h"]
+
+[sub_resource type="Resource" id="Resource_88h6l"]
+script = ExtResource("2_qqq0h")
+trooper = ExtResource("3_qqq0h")
+metadata/_custom_type_script = "uid://cg4u65u0s08f3"
+
+[resource]
+script = ExtResource("2_pjcjv")
+name = "Summon Trooper"
+cooldown = 0.8
+abilityComponents = Array[ExtResource("1_88h6l")]([SubResource("Resource_88h6l")])
+metadata/_custom_type_script = "uid://djyiubwtr55k7"
