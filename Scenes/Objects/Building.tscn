@@ -1,5 +1,8 @@
 [gd_scene format=3 uid="uid://pifu2bngwvpf"]
 
+[ext_resource type="Script" uid="uid://c3o7lkmodv6tg" path="res://Scripts/Objects/building.gd" id="1_mneav"]
+[ext_resource type="PackedScene" uid="uid://cyvplw7gsiy4y" path="res://Scenes/NPCs/EnemyTrooper.tscn" id="2_np5wu"]
+
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6dl0x"]
 albedo_color = Color(1, 0.3137255, 0.29411766, 1)
 
@@ -7,6 +10,8 @@ albedo_color = Color(1, 0.3137255, 0.29411766, 1)
 material = SubResource("StandardMaterial3D_6dl0x")
 
 [node name="Building" type="Node3D" unique_id=922215669]
+script = ExtResource("1_mneav")
+trooper = ExtResource("2_np5wu")
 
 [node name="Mesh" type="MeshInstance3D" parent="." unique_id=1963786107]
 transform = Transform3D(3.6522288, 0, 0, 0, 1, 0, 0, 0, 1.8528349, 0, 0, 0)

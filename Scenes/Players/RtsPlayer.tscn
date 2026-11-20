@@ -4,16 +4,18 @@
 [ext_resource type="Script" uid="uid://c7oy40j4a6bnv" path="res://Scripts/Players/abilityButton.gd" id="2_fm2xq"]
 [ext_resource type="Script" uid="uid://djyiubwtr55k7" path="res://Scripts/Players/Abilties/baseAbility.gd" id="2_mlh3c"]
 [ext_resource type="Resource" uid="uid://mwkujn6fxpe6" path="res://Scripts/Players/Abilties/Abilities/Enemy/SummonTrooper.tres" id="3_wowqn"]
+[ext_resource type="Resource" uid="uid://c7ercgsklu0xe" path="res://Scripts/Players/Abilties/Abilities/Enemy/PlaceBuilding.tres" id="4_wowqn"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_fm2xq"]
 
 [node name="RtsPlayer" type="CharacterBody3D" unique_id=1549845091 node_paths=PackedStringArray("camera", "uiRoot", "buttonDict", "joystick")]
 script = ExtResource("1_m2c2t")
-abilities = Array[ExtResource("2_mlh3c")]([ExtResource("3_wowqn")])
+abilities = Array[ExtResource("2_mlh3c")]([ExtResource("3_wowqn"), ExtResource("4_wowqn")])
 camera = NodePath("Camera")
 uiRoot = NodePath("Camera/ControlUI")
 buttonDict = {
-NodePath("Camera/ControlUI/SummonButton"): "Summon"
+NodePath("Camera/ControlUI/SummonButton"): "Summon",
+NodePath("Camera/ControlUI/Ability1"): "PlaceBuilding"
 }
 SPEED = 30.0
 joystick = NodePath("Camera/ControlUI/Joystick")
@@ -59,4 +61,4 @@ offset_bottom = 624.0
 toggle_mode = true
 text = "Place Building"
 script = ExtResource("2_fm2xq")
-Cooldown = 5.0
+Cooldown = 8.0

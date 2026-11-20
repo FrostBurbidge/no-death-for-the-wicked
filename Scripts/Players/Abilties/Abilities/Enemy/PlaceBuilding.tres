@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="Ability" format=3 uid="uid://c7ercgsklu0xe"]
+
+[ext_resource type="Script" uid="uid://cwqlojn3i6ttu" path="res://Scripts/Players/Abilties/Components/baseComponent.gd" id="1_iewwq"]
+[ext_resource type="PackedScene" uid="uid://pifu2bngwvpf" path="res://Scenes/Objects/Building.tscn" id="2_7y8bm"]
+[ext_resource type="Script" uid="uid://djyiubwtr55k7" path="res://Scripts/Players/Abilties/baseAbility.gd" id="2_vnh0x"]
+[ext_resource type="Script" uid="uid://e3g0pl7750cd" path="res://Scripts/Players/Abilties/Components/placeBuildingComponent.gd" id="3_5bfin"]
+
+[sub_resource type="Resource" id="Resource_iewwq"]
+script = ExtResource("3_5bfin")
+building = ExtResource("2_7y8bm")
+metadata/_custom_type_script = "uid://e3g0pl7750cd"
+
+[resource]
+script = ExtResource("2_vnh0x")
+name = "Place Building"
+cooldown = 8.0
+abilityComponents = Array[ExtResource("1_iewwq")]([SubResource("Resource_iewwq")])
+metadata/_custom_type_script = "uid://djyiubwtr55k7"
