@@ -49,7 +49,7 @@ NodePath("Camera/UI/Ability3"): "Ability3"
 }
 
 [node name="MobaPlayer2" parent="." unique_id=1629063107 node_paths=PackedStringArray("buttonDict") instance=ExtResource("1_0ba56")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.3388023, 1.0100002, -6.0036592)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.3751993, 1.0100002, -1.620883)
 buttonDict = {
 NodePath("Camera/UI/AttackButton"): "Attack",
 NodePath("Camera/UI/Ability1"): "Ability1",
